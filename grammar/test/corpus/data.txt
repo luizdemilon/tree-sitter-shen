@@ -1,0 +1,55 @@
+================
+Lists, cons, and abstraction
+================
+
+[1 2 3]
+[]
+[H | T]
+(/. X (* 2 X))
+(@p 1 (@p 2 3))
+
+---
+
+(source_file
+  (bracket_list
+    (number)
+    (number)
+    (number))
+  (bracket_list)
+  (bracket_list
+    (symbol)
+    (cons_bar)
+    (symbol))
+  (abstraction
+    (symbol)
+    (list
+      (symbol)
+      (number)
+      (symbol)))
+  (list
+    (symbol)
+    (number)
+    (list
+      (symbol)
+      (number)
+      (number))))
+
+================
+Package wrapper
+================
+
+(package myns [exported-fn]
+  (define exported-fn X -> X))
+
+---
+
+(source_file
+  (package
+    (symbol)
+    (bracket_list
+      (symbol))
+    (function_definition
+      (symbol)
+      (rule
+        (symbol)
+        (symbol)))))

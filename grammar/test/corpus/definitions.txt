@@ -1,0 +1,92 @@
+================
+Function with type signature and rules
+================
+
+(define factorial
+  { number --> number }
+  0 -> 1
+  N -> (* N (factorial (- N 1))))
+
+---
+
+(source_file
+  (function_definition
+    (symbol)
+    (type_signature
+      (symbol)
+      (type_arrow)
+      (symbol))
+    (rule
+      (number)
+      (number))
+    (rule
+      (symbol)
+      (list
+        (symbol)
+        (symbol)
+        (list
+          (symbol)
+          (list
+            (symbol)
+            (symbol)
+            (number)))))))
+
+================
+Pattern matching, guards, and backtracking
+================
+
+(define member
+  _ [] -> false
+  X [X | _] -> true
+  X [_ | R] <- (member X R) where (cons? R))
+
+---
+
+(source_file
+  (function_definition
+    (symbol)
+    (rule
+      (symbol)
+      (bracket_list)
+      (boolean))
+    (rule
+      (symbol)
+      (bracket_list
+        (symbol)
+        (cons_bar)
+        (symbol))
+      (boolean))
+    (rule
+      (symbol)
+      (bracket_list
+        (symbol)
+        (cons_bar)
+        (symbol))
+      (list
+        (symbol)
+        (symbol)
+        (symbol))
+      (list
+        (symbol)
+        (symbol)))))
+
+================
+Macro definition
+================
+
+(defmacro double-macro
+  [double X] -> [* 2 X])
+
+---
+
+(source_file
+  (macro_definition
+    (symbol)
+    (rule
+      (bracket_list
+        (symbol)
+        (symbol))
+      (bracket_list
+        (symbol)
+        (number)
+        (symbol)))))

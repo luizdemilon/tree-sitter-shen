@@ -1,0 +1,10 @@
+# Nix
+result
+result-*
+.direnv/
+
+# Personal outreach/upstreaming notes (not part of the published grammar)
+COMMUNITY.md
+
+# OS / editor cruft
+.DS_Store

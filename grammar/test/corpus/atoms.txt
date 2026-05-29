@@ -1,0 +1,70 @@
+================
+Symbols and operators as data
+================
+
+foo hello-world abc'
+
+---
+
+(source_file
+  (symbol)
+  (symbol)
+  (symbol))
+
+================
+Numbers: integer, float, signed, scientific
+================
+
+0 42 -17 3.14 -2.5 6.0221418e23 1.5e-10
+
+---
+
+(source_file
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number)
+  (number))
+
+================
+Strings (c#n; is ordinary content)
+================
+
+"" "hello" "c#10;line"
+
+---
+
+(source_file
+  (string)
+  (string)
+  (string))
+
+================
+Booleans
+================
+
+true false
+
+---
+
+(source_file
+  (boolean)
+  (boolean))
+
+================
+Line and block comments
+================
+
+\\ a line comment
+\* a block
+   comment *\
+foo
+
+---
+
+(source_file
+  (line_comment)
+  (block_comment)
+  (symbol))

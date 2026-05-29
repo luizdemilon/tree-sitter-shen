@@ -1,0 +1,50 @@
+================
+YACC definition (named wrapper, generic body)
+================
+
+(defcc <digit>
+  D := D where (number? D);)
+
+---
+
+(source_file
+  (yacc_definition
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (list
+      (symbol)
+      (symbol))
+    (symbol)))
+
+================
+YACC braces as literal terminals stay atoms
+================
+
+(defcc <yaccsig>
+  LC X RC := Y where (and (= { LC) (= } RC));)
+
+---
+
+(source_file
+  (yacc_definition
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (list
+      (symbol)
+      (list
+        (symbol)
+        (brace)
+        (symbol))
+      (list
+        (symbol)
+        (brace)
+        (symbol)))
+    (symbol)))

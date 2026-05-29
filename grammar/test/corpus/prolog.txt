@@ -1,0 +1,18 @@
+================
+Prolog definition (named wrapper, generic body)
+================
+
+(defprolog member
+  X [X | _] <--;)
+
+---
+
+(source_file
+  (prolog_definition
+    (symbol)
+    (symbol)
+    (bracket_list
+      (symbol)
+      (cons_bar)
+      (symbol))
+    (symbol)))

@@ -1,0 +1,44 @@
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1779560665,
+        "narHash": "sha256-tpyBcxPpcQb8ukyNF7DoCwfSY3VPsxHoYwj00Cayv5o=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "64c08a7ca051951c8eae34e3e3cb1e202fe36786",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs",
+        "shen-sources": "shen-sources"
+      }
+    },
+    "shen-sources": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1780182531,
+        "narHash": "sha256-FGZDd7I+mt/VHD/8k8KX3qV8ipRushb16Q6XavhmW/s=",
+        "owner": "Shen-Language",
+        "repo": "shen-sources",
+        "rev": "93ed67eb2ba12558a165147142fb356483578cce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Shen-Language",
+        "repo": "shen-sources",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

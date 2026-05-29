@@ -1,0 +1,40 @@
+# Build artifacts
+node_modules/
+build/
+prebuilds/
+*.wasm
+*.obj
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.dll
+*.pc
+*.exp
+*.lib
+target/
+.build/
+_obj/
+.venv/
+dist/
+*.egg-info
+*.whl
+.zig-cache/
+zig-cache/
+zig-out/
+
+# Example subdirs
+/examples/*/
+
+# Generated language bindings + registry build files. Not committed; regenerate
+# on demand:  npm run scaffold-bindings  |  nix run .#scaffold-bindings
+/bindings/
+/Cargo.toml
+/go.mod
+/Package.swift
+/pyproject.toml
+/setup.py
+/CMakeLists.txt
+/binding.gyp
+/Makefile

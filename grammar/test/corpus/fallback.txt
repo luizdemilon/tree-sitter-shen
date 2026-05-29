@@ -1,0 +1,87 @@
+================
+Separators used as data (: ; , :=) stay symbols
+================
+
+[V Is := V* Is* | Key]
+(all V : number P)
+[a , b ; c]
+
+---
+
+(source_file
+  (bracket_list
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (cons_bar)
+    (symbol))
+  (list
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol))
+  (bracket_list
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)))
+
+================
+Keywords as data inside brackets stay generic
+================
+
+[define F | Def]
+[datatype X | Rules]
+[{ }]
+[{ | Xs]
+
+---
+
+(source_file
+  (bracket_list
+    (symbol)
+    (symbol)
+    (cons_bar)
+    (symbol))
+  (bracket_list
+    (symbol)
+    (symbol)
+    (cons_bar)
+    (symbol))
+  (bracket_list
+    (brace)
+    (brace))
+  (bracket_list
+    (brace)
+    (cons_bar)
+    (symbol)))
+
+================
+Definition keyword as a plain list head (not head-of-toplevel define)
+================
+
+(set define 5)
+
+---
+
+(source_file
+  (list
+    (symbol)
+    (symbol)
+    (number)))
+
+================
+Define with empty body is still accepted
+================
+
+(define stub)
+
+---
+
+(source_file
+  (function_definition
+    (symbol)))

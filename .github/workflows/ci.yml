@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      # Builds the grammar and runs both test layers (corpus tests + the pinned
+      # shen-sources regression) — the same thing `make check` runs locally.
+      - name: nix flake check
+        run: nix flake check --print-build-logs

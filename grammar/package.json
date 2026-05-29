@@ -1,0 +1,26 @@
+{
+  "name": "tree-sitter-shen",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Shen programming language",
+  "main": "bindings/node",
+  "scripts": {
+    "generate": "tree-sitter generate",
+    "test": "tree-sitter test",
+    "parse": "tree-sitter parse",
+    "highlight": "tree-sitter highlight",
+    "regress": "sh scripts/regress.sh",
+    "doctor": "sh scripts/check-requirements.sh",
+    "scaffold-bindings": "sh scripts/scaffold-bindings.sh"
+  },
+  "keywords": [
+    "tree-sitter",
+    "parser",
+    "shen"
+  ],
+  "author": "Luiz de Milon",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "tree-sitter-cli": "^0.26.9"
+  }
+}

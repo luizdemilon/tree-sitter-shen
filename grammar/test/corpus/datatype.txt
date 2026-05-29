@@ -1,0 +1,25 @@
+================
+Datatype definition (named wrapper, generic body)
+================
+
+(datatype day
+  if (element? D [monday tuesday])
+  ____________
+  D : day;)
+
+---
+
+(source_file
+  (datatype_definition
+    (symbol)
+    (symbol)
+    (list
+      (symbol)
+      (symbol)
+      (bracket_list
+        (symbol)
+        (symbol)))
+    (symbol)
+    (symbol)
+    (symbol)
+    (symbol)))
