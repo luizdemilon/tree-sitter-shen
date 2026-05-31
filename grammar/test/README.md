@@ -83,3 +83,9 @@ an ad-hoc `npm`/clone.
 
 The `fallback.txt` cases are the most important to keep: they guard the deliberate
 trade-offs documented in [GRAMMAR.md](../../GRAMMAR.md).
+
+---
+
+*Provenance: this grammar and its documentation were written by Claude under Luiz de
+Milon's direction — AI-generated, human-directed. See the
+[main README](../../README.md#provenance).*
