@@ -8,55 +8,43 @@
         "required": true,
         "types": [
           {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
+            "type": "item",
             "named": true
           }
         ]
       },
-      "keyword": {
-        "multiple": false,
+      "parameters": {
+        "multiple": true,
         "required": true,
         "types": [
           {
-            "type": "/.",
-            "named": false
+            "type": "variable_literal",
+            "named": true
           }
         ]
-      },
-      "params": {
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "lambda_kw",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "application",
+    "named": true,
+    "fields": {
+      "items": {
         "multiple": true,
-        "required": false,
+        "required": true,
         "types": [
           {
-            "type": "symbol",
+            "type": "item",
             "named": true
           }
         ]
@@ -64,20 +52,99 @@
     }
   },
   {
-    "type": "brace",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "bracket_list",
+    "type": "base_pattern",
     "named": true,
     "fields": {
-      "bar": {
+      "boolean": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "cons_bar",
+            "type": "boolean_literal",
+            "named": true
+          }
+        ]
+      },
+      "empty": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "(",
+            "named": false
+          },
+          {
+            "type": ")",
+            "named": false
+          }
+        ]
+      },
+      "nil": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "[",
+            "named": false
+          },
+          {
+            "type": "]",
+            "named": false
+          }
+        ]
+      },
+      "number": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "number",
+            "named": true
+          }
+        ]
+      },
+      "string": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "string_literal",
+            "named": true
+          }
+        ]
+      },
+      "symbol": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "symbol_literal",
+            "named": true
+          }
+        ]
+      },
+      "variable": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "variable_literal",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "clause",
+    "named": true,
+    "fields": {
+      "head": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "prolog_pattern",
             "named": true
           }
         ]
@@ -87,35 +154,232 @@
         "required": false,
         "types": [
           {
-            "type": "abstraction",
+            "type": "tail",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "right_double_arrow",
+          "named": true
+        },
+        {
+          "type": "semicolon",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "datatype_definition",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "datatype_kw",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "lowercase_literal",
+            "named": true
+          }
+        ]
+      },
+      "rules": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "datatype_rule",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "datatype_rule",
+    "named": true,
+    "fields": {
+      "conclusion": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "formula",
             "named": true
           },
           {
-            "type": "boolean",
+            "type": "scheme",
+            "named": true
+          }
+        ]
+      },
+      "conditions": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "side_condition",
+            "named": true
+          }
+        ]
+      },
+      "pre_premises": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "simple_scheme",
+            "named": true
+          }
+        ]
+      },
+      "premises": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "scheme",
             "named": true
           },
           {
-            "type": "brace",
+            "type": "semicolon",
             "named": true
-          },
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "double_underline",
+          "named": true
+        },
+        {
+          "type": "semicolon",
+          "named": true
+        },
+        {
+          "type": "underline",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "definition",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "application",
+          "named": true
+        },
+        {
+          "type": "datatype_definition",
+          "named": true
+        },
+        {
+          "type": "prolog_definition",
+          "named": true
+        },
+        {
+          "type": "shen_def",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "formula",
+    "named": true,
+    "fields": {
+      "term": {
+        "multiple": false,
+        "required": false,
+        "types": [
           {
-            "type": "bracket_list",
+            "type": "item",
             "named": true
-          },
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
           {
-            "type": "list",
+            "type": "item",
             "named": true
-          },
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "colon",
+          "named": true
+        },
+        {
+          "type": "item",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "inner_type",
+    "named": true,
+    "fields": {
+      "element": {
+        "multiple": true,
+        "required": false,
+        "types": [
           {
-            "type": "number",
+            "type": "pattern",
             "named": true
-          },
+          }
+        ]
+      },
+      "head": {
+        "multiple": false,
+        "required": false,
+        "types": [
           {
-            "type": "string",
+            "type": "pattern",
             "named": true
-          },
+          }
+        ]
+      },
+      "tail": {
+        "multiple": false,
+        "required": false,
+        "types": [
           {
-            "type": "symbol",
+            "type": "pattern",
             "named": true
           }
         ]
@@ -126,188 +390,81 @@
       "required": false,
       "types": [
         {
-          "type": "abstraction",
+          "type": "application",
           "named": true
         },
         {
-          "type": "boolean",
+          "type": "base_pattern",
           "named": true
         },
         {
-          "type": "brace",
+          "type": "left_double_arrow",
           "named": true
         },
         {
-          "type": "bracket_list",
-          "named": true
-        },
-        {
-          "type": "list",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "symbol",
+          "type": "type",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "datatype_definition",
+    "type": "item",
     "named": true,
     "fields": {
-      "body": {
+      "argument": {
         "multiple": true,
         "required": false,
         "types": [
           {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
+            "type": "item",
             "named": true
           }
         ]
       },
-      "keyword": {
+      "functor": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
-            "type": "datatype",
-            "named": false
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "symbol",
+            "type": "functor_symbol",
             "named": true
           }
         ]
-      }
-    }
-  },
-  {
-    "type": "function_definition",
-    "named": true,
-    "fields": {
-      "body": {
+      },
+      "head": {
         "multiple": true,
         "required": false,
         "types": [
           {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "rule",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
+            "type": "item",
             "named": true
           }
         ]
       },
-      "keyword": {
-        "multiple": false,
-        "required": true,
+      "list": {
+        "multiple": true,
+        "required": false,
         "types": [
           {
-            "type": "define",
-            "named": false
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "symbol",
+            "type": "item",
             "named": true
           }
         ]
       },
-      "signature": {
+      "tail": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "type_signature",
+            "type": "item",
             "named": true
           }
         ]
       }
-    }
-  },
-  {
-    "type": "list",
-    "named": true,
-    "fields": {},
+    },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": false,
       "types": [
         {
@@ -315,279 +472,112 @@
           "named": true
         },
         {
-          "type": "boolean",
+          "type": "application",
           "named": true
         },
         {
-          "type": "brace",
-          "named": true
-        },
-        {
-          "type": "bracket_list",
-          "named": true
-        },
-        {
-          "type": "list",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "symbol",
+          "type": "base_pattern",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "macro_definition",
+    "type": "lowercase_literal",
     "named": true,
-    "fields": {
-      "body": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "rule",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
-            "named": true
-          }
-        ]
-      },
-      "keyword": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "defmacro",
-            "named": false
-          }
-        ]
-      },
-      "name": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "symbol",
-            "named": true
-          }
-        ]
-      }
-    }
+    "fields": {}
   },
   {
-    "type": "package",
+    "type": "pattern",
     "named": true,
     "fields": {
-      "body": {
+      "argument": {
         "multiple": true,
         "required": false,
         "types": [
           {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "datatype_definition",
-            "named": true
-          },
-          {
-            "type": "function_definition",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "macro_definition",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "package",
-            "named": true
-          },
-          {
-            "type": "prolog_definition",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
-            "named": true
-          },
-          {
-            "type": "yacc_definition",
+            "type": "pattern",
             "named": true
           }
         ]
       },
-      "exports": {
+      "car": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
+            "type": "pattern",
             "named": true
           }
         ]
       },
-      "keyword": {
+      "cdr": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
-            "type": "package",
-            "named": false
+            "type": "pattern",
+            "named": true
           }
         ]
       },
-      "name": {
+      "functor": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
-            "type": "symbol",
+            "type": "functor_symbol",
+            "named": true
+          }
+        ]
+      },
+      "head": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "pattern",
+            "named": true
+          }
+        ]
+      },
+      "tail": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "pattern",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "base_pattern",
+          "named": true
+        },
+        {
+          "type": "placeholder",
+          "named": true
+        }
+      ]
     }
   },
   {
     "type": "prolog_definition",
     "named": true,
     "fields": {
-      "body": {
+      "clauses": {
         "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
-            "named": true
-          }
-        ]
-      },
-      "keyword": {
-        "multiple": false,
         "required": true,
         "types": [
           {
-            "type": "defprolog",
-            "named": false
+            "type": "clause",
+            "named": true
           }
         ]
       },
@@ -596,103 +586,131 @@
         "required": true,
         "types": [
           {
-            "type": "symbol",
+            "type": "lowercase_literal",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "defprolog_kw",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "prolog_pattern",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "pattern",
+            "named": true
+          }
+        ]
+      },
+      "car": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "prolog_pattern",
+            "named": true
+          }
+        ]
+      },
+      "cdr": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "prolog_pattern",
+            "named": true
+          }
+        ]
+      },
+      "functor": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "functor_symbol",
+            "named": true
+          }
+        ]
+      },
+      "head": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "prolog_pattern",
+            "named": true
+          }
+        ]
+      },
+      "list": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "[",
+            "named": false
+          },
+          {
+            "type": "]",
+            "named": false
+          },
+          {
+            "type": "prolog_pattern",
+            "named": true
+          }
+        ]
+      },
+      "tail": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "prolog_pattern",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "base_pattern",
+          "named": true
+        },
+        {
+          "type": "placeholder",
+          "named": true
+        }
+      ]
     }
   },
   {
     "type": "rule",
     "named": true,
     "fields": {
-      "arrow": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "->",
-            "named": false
-          },
-          {
-            "type": "<-",
-            "named": false
-          }
-        ]
-      },
-      "guard": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
-            "named": true
-          }
-        ]
-      },
       "patterns": {
         "multiple": true,
         "required": false,
         "types": [
           {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
+            "type": "pattern",
             "named": true
           }
         ]
@@ -702,39 +720,205 @@
         "required": true,
         "types": [
           {
-            "type": "abstraction",
+            "type": "item",
             "named": true
-          },
+          }
+        ]
+      },
+      "where": {
+        "multiple": false,
+        "required": false,
+        "types": [
           {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
+            "type": "item",
             "named": true
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "arrow",
+          "named": true
+        },
+        {
+          "type": "where_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "scheme",
+    "named": true,
+    "fields": {
+      "conclusion": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "formula",
+            "named": true
+          }
+        ]
+      },
+      "context": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "formula",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "shen_def",
+    "named": true,
+    "fields": {
+      "keyword": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "define_kw",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "lowercase_literal",
+            "named": true
+          }
+        ]
+      },
+      "rule": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "rule",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "type_close_kw",
+            "named": true
+          },
+          {
+            "type": "type_open_kw",
+            "named": true
+          }
+        ]
+      },
+      "type_expr": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "side_condition",
+    "named": true,
+    "fields": {
+      "binding": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "prolog_pattern",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "item",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "item",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "if_kw",
+          "named": true
+        },
+        {
+          "type": "let_bang_kw",
+          "named": true
+        },
+        {
+          "type": "let_kw",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "simple_scheme",
+    "named": true,
+    "fields": {
+      "formula": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "formula",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "semicolon",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -747,174 +931,84 @@
       "required": false,
       "types": [
         {
-          "type": "abstraction",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "brace",
-          "named": true
-        },
-        {
-          "type": "bracket_list",
-          "named": true
-        },
-        {
-          "type": "datatype_definition",
-          "named": true
-        },
-        {
-          "type": "function_definition",
-          "named": true
-        },
-        {
-          "type": "list",
-          "named": true
-        },
-        {
-          "type": "macro_definition",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "package",
-          "named": true
-        },
-        {
-          "type": "prolog_definition",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "symbol",
-          "named": true
-        },
-        {
-          "type": "yacc_definition",
+          "type": "definition",
           "named": true
         }
       ]
     }
   },
   {
-    "type": "type_signature",
+    "type": "symbol_literal",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "abstraction",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "brace",
-          "named": true
-        },
-        {
-          "type": "bracket_list",
-          "named": true
-        },
-        {
-          "type": "list",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "symbol",
-          "named": true
-        },
-        {
-          "type": "type_arrow",
-          "named": true
-        }
-      ]
-    }
+    "fields": {}
   },
   {
-    "type": "yacc_definition",
+    "type": "tail",
     "named": true,
     "fields": {
-      "body": {
-        "multiple": true,
+      "cut": {
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "abstraction",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "brace",
-            "named": true
-          },
-          {
-            "type": "bracket_list",
-            "named": true
-          },
-          {
-            "type": "list",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "symbol",
-            "named": true
-          }
-        ]
-      },
-      "keyword": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "defcc",
+            "type": "!",
             "named": false
           }
         ]
       },
-      "name": {
+      "goal": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
-            "type": "symbol",
+            "type": "application",
+            "named": true
+          }
+        ]
+      },
+      "rest": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "tail",
             "named": true
           }
         ]
       }
     }
+  },
+  {
+    "type": "type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "inner_type",
+          "named": true
+        },
+        {
+          "type": "left_double_arrow",
+          "named": true
+        },
+        {
+          "type": "type",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "variable_literal",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "!",
+    "named": false
   },
   {
     "type": "(",
@@ -925,15 +1019,11 @@
     "named": false
   },
   {
-    "type": "->",
+    "type": ",",
     "named": false
   },
   {
-    "type": "/.",
-    "named": false
-  },
-  {
-    "type": "<-",
+    "type": ">>",
     "named": false
   },
   {
@@ -945,69 +1035,103 @@
     "named": false
   },
   {
-    "type": "block_comment",
-    "named": true,
-    "extra": true
-  },
-  {
-    "type": "boolean",
+    "type": "arrow",
     "named": true
   },
   {
-    "type": "cons_bar",
+    "type": "boolean_literal",
     "named": true
   },
   {
-    "type": "datatype",
+    "type": "colon",
+    "named": true
+  },
+  {
+    "type": "cons",
     "named": false
   },
   {
-    "type": "defcc",
-    "named": false
+    "type": "datatype_kw",
+    "named": true
   },
   {
-    "type": "define",
-    "named": false
+    "type": "define_kw",
+    "named": true
   },
   {
-    "type": "defmacro",
-    "named": false
+    "type": "defprolog_kw",
+    "named": true
   },
   {
-    "type": "defprolog",
-    "named": false
+    "type": "double_underline",
+    "named": true
   },
   {
-    "type": "line_comment",
-    "named": true,
-    "extra": true
+    "type": "functor_symbol",
+    "named": true
+  },
+  {
+    "type": "if_kw",
+    "named": true
+  },
+  {
+    "type": "lambda_kw",
+    "named": true
+  },
+  {
+    "type": "left_double_arrow",
+    "named": true
+  },
+  {
+    "type": "let_bang_kw",
+    "named": true
+  },
+  {
+    "type": "let_kw",
+    "named": true
   },
   {
     "type": "number",
     "named": true
   },
   {
-    "type": "package",
-    "named": false
-  },
-  {
-    "type": "string",
+    "type": "placeholder",
     "named": true
   },
   {
-    "type": "symbol",
+    "type": "right_double_arrow",
     "named": true
   },
   {
-    "type": "type_arrow",
+    "type": "semicolon",
     "named": true
   },
   {
-    "type": "where",
-    "named": false
+    "type": "string_literal",
+    "named": true
+  },
+  {
+    "type": "type_close_kw",
+    "named": true
+  },
+  {
+    "type": "type_open_kw",
+    "named": true
+  },
+  {
+    "type": "underline",
+    "named": true
+  },
+  {
+    "type": "where_keyword",
+    "named": true
   },
   {
     "type": "{",
+    "named": false
+  },
+  {
+    "type": "|",
     "named": false
   },
   {
